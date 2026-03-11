@@ -1,0 +1,86 @@
+{
+  "date": "2026-03-11",
+  "insights": [
+    {
+      "id": "insight_1773221528127_9e109f66",
+      "title": "SAP发布新一代AI财务助手，支持自然语言查询",
+      "category": "竞品动态",
+      "subCategory": "SAP",
+      "source": "SAP官方",
+      "sourceUrl": "https://www.sap.com",
+      "summary": "SAP最新发布的AI财务助手可以理解自然语言查询，自动生成财务报表分析，并支持多语言交互。该功能将首先在德国和美国市场推出。",
+      "importance": "high",
+      "tags": [
+        "SAP",
+        "AI助手",
+        "自然语言"
+      ],
+      "createdAt": "2026-03-11T17:32:08.127256"
+    },
+    {
+      "id": "insight_1773221528127_7648cd54",
+      "title": "Oracle Fusion Cloud新增智能发票匹配功能",
+      "category": "竞品最新智能审核功能",
+      "subCategory": "Oracle",
+      "source": "Oracle新闻",
+      "sourceUrl": "https://www.oracle.com",
+      "summary": "Oracle在Fusion Cloud ERP中推出AI驱动的发票自动匹配功能，匹配准确率达95%以上，大幅减少人工审核工作量。",
+      "importance": "medium",
+      "tags": [
+        "Oracle",
+        "发票匹配",
+        "AI自动化"
+      ],
+      "createdAt": "2026-03-11T17:32:08.127263"
+    },
+    {
+      "id": "insight_1773221528127_f1e6fa41",
+      "title": "用友BIP发布智能审核3.0，OCR识别率提升至98%",
+      "category": "竞品最新智能审核功能",
+      "subCategory": "用友BIP",
+      "source": "用友网络",
+      "sourceUrl": "",
+      "summary": "用友BIP智能审核3.0版本发布，OCR识别准确率提升至98%，新增手写发票识别能力，审核效率提升60%。",
+      "importance": "high",
+      "tags": [
+        "用友BIP",
+        "OCR",
+        "智能审核"
+      ],
+      "createdAt": "2026-03-11T17:32:08.127267"
+    },
+    {
+      "id": "insight_1773221528127_fe7724e2",
+      "title": "Gartner预测：到2026年50%的财务流程将实现自动化",
+      "category": "全球AI趋势",
+      "subCategory": "",
+      "source": "Gartner",
+      "sourceUrl": "https://www.gartner.com",
+      "summary": "Gartner最新报告显示，AI和自动化技术正在快速改变财务职能，预计到2026年，50%的传统财务流程将实现自动化处理。",
+      "importance": "high",
+      "tags": [
+        "Gartner",
+        "趋势预测",
+        "财务自动化"
+      ],
+      "createdAt": "2026-03-11T17:32:08.127271"
+    },
+    {
+      "id": "insight_1773221528127_9459e15b",
+      "title": "金蝶云·星空推出AI财务共享中心解决方案",
+      "category": "竞品最新财务共享功能",
+      "subCategory": "金蝶",
+      "source": "金蝶官网",
+      "sourceUrl": "https://www.kingdee.com",
+      "summary": "金蝶发布面向大型企业的AI财务共享中心解决方案，支持多组织、多账套的智能财务管理，实现7x24小时自动化运营。",
+      "importance": "high",
+      "tags": [
+        "金蝶",
+        "财务共享",
+        "AI"
+      ],
+      "createdAt": "2026-03-11T17:32:08.127274"
+    }
+  ],
+  "updatedAt": "2026-03-11T17:32:08.127276"
+}

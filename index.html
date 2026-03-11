@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>市场洞察搜集</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 顶部栏 -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h1 class="title">市场洞察搜集</h1>
+            </div>
+            <div class="header-center">
+                <div class="search-box">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="搜索洞察...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="update-btn" id="updateBtn" title="立即更新数据">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
+                    </svg>
+                    <span>立即更新</span>
+                </button>
+                <div class="update-status" id="updateStatus"></div>
+                <button class="date-nav-btn" id="prevDate">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15,18 9,12 15,6"/>
+                    </svg>
+                </button>
+                <div class="date-picker">
+                    <input type="date" id="dateInput" class="date-input">
+                    <span class="date-display" id="dateDisplay"></span>
+                </div>
+                <button class="date-nav-btn" id="nextDate">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9,18 15,12 9,6"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- 主体内容 -->
+        <div class="main">
+            <!-- 左侧分类导航 -->
+            <aside class="sidebar">
+                <nav class="category-nav">
+                    <div class="nav-section">
+                        <div class="nav-item active" data-category="all">
+                            <span class="nav-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"/>
+                                    <rect x="14" y="3" width="7" height="7"/>
+                                    <rect x="14" y="14" width="7" height="7"/>
+                                    <rect x="3" y="14" width="7" height="7"/>
+                                </svg>
+                            </span>
+                            <span class="nav-text">全部洞察</span>
+                            <span class="nav-count" id="count-all">0</span>
+                        </div>
+                    </div>
+
+                    <div class="nav-section">
+                        <div class="nav-item" data-category="全球AI趋势">
+                            <span class="nav-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a10 10 0 1 0 10 10H12V2z"/>
+                                    <path d="M12 2a10 10 0 0 1 10 10"/>
+                                    <path d="M12 12L2.5 12"/>
+                                </svg>
+                            </span>
+                            <span class="nav-text">全球AI Top趋势</span>
+                            <span class="nav-count" id="count-全球AI趋势">0</span>
+                        </div>
+                    </div>
+
+                    <div class="nav-section">
+                        <div class="nav-item has-children" data-category="竞品动态">
+                            <span class="nav-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </span>
+                            <span class="nav-text">竞品动态</span>
+                            <span class="nav-arrow">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6,9 12,15 18,9"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="nav-children" id="competitor-children">
+                            <div class="nav-child" data-category="竞品动态" data-subcategory="SAP">SAP</div>
+                            <div class="nav-child" data-category="竞品动态" data-subcategory="Oracle">Oracle</div>
+                            <div class="nav-child" data-category="竞品动态" data-subcategory="用友BIP">用友BIP</div>
+                            <div class="nav-child" data-category="竞品动态" data-subcategory="金蝶">金蝶</div>
+                            <div class="nav-child" data-category="竞品动态" data-subcategory="中兴新云">中兴新云</div>
+                            <div class="nav-child" data-category="竞品动态" data-subcategory="元年">元年</div>
+                            <div class="nav-child" data-category="竞品动态" data-subcategory="浪潮海岳">浪潮海岳</div>
+                        </div>
+                    </div>
+
+                    <div class="nav-section">
+                        <div class="nav-item" data-category="竞品最新财务共享功能">
+                            <span class="nav-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10,9 9,9 8,9"/>
+                                </svg>
+                            </span>
+                            <span class="nav-text">竞品最新财务共享功能</span>
+                            <span class="nav-count" id="count-竞品最新财务共享功能">0</span>
+                        </div>
+                    </div>
+
+                    <div class="nav-section">
+                        <div class="nav-item" data-category="竞品最新智能审核功能">
+                            <span class="nav-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 11l3 3L22 4"/>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                </svg>
+                            </span>
+                            <span class="nav-text">竞品最新智能审核功能</span>
+                            <span class="nav-count" id="count-竞品最新智能审核功能">0</span>
+                        </div>
+                    </div>
+
+                    <div class="nav-section">
+                        <div class="nav-item" data-category="竞品最新AI相关功能">
+                            <span class="nav-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                    <path d="M3 9h18"/>
+                                    <path d="M9 21V9"/>
+                                </svg>
+                            </span>
+                            <span class="nav-text">竞品最新AI相关功能</span>
+                            <span class="nav-count" id="count-竞品最新AI相关功能">0</span>
+                        </div>
+                    </div>
+
+                    <div class="nav-section">
+                        <div class="nav-item" data-category="带来的启示">
+                            <span class="nav-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                            </span>
+                            <span class="nav-text">带来的启示</span>
+                            <span class="nav-count" id="count-带来的启示">0</span>
+                        </div>
+                    </div>
+
+                    <div class="nav-divider"></div>
+
+                    <div class="nav-section">
+                        <div class="nav-item" data-view="logs">
+                            <span class="nav-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                            </span>
+                            <span class="nav-text">更新日志</span>
+                        </div>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- 右侧内容区域 -->
+            <main class="content">
+                <div class="content-header">
+                    <h2 class="content-title" id="contentTitle">全部洞察</h2>
+                    <span class="content-count" id="contentCount">共 0 条</span>
+                </div>
+                
+                <div class="insights-list" id="insightsList">
+                    <!-- 洞察卡片将在这里动态生成 -->
+                </div>
+
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10,9 9,9 8,9"/>
+                        </svg>
+                    </div>
+                    <p class="empty-text">暂无数据</p>
+                    <p class="empty-subtext">该日期或分类下没有洞察记录</p>
+                </div>
+
+                <div class="loading-state" id="loadingState" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>加载中...</p>
+                </div>
+
+                <!-- 更新日志视图 -->
+                <div class="logs-view" id="logsView" style="display: none;">
+                    <div class="logs-header">
+                        <h3>更新日志</h3>
+                        <span class="logs-subtitle">最近30次自动更新记录</span>
+                    </div>
+                    <div class="logs-list" id="logsList">
+                        <!-- 日志条目将在这里动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 搜索结果视图 -->
+                <div class="search-results-view" id="searchResultsView" style="display: none;">
+                    <div class="search-results-header">
+                        <h3>搜索结果</h3>
+                        <span class="search-results-count" id="searchResultsCount"></span>
+                        <button class="close-search-btn" id="closeSearchBtn">关闭搜索</button>
+                    </div>
+                    <div class="insights-list" id="searchResultsList">
+                        <!-- 搜索结果将在这里动态生成 -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
