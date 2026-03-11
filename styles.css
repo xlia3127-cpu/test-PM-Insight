@@ -448,6 +448,22 @@ body {
     flex: 1;
 }
 
+.insight-title-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.insight-title-link:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.insight-title-text {
+    color: var(--text-primary);
+}
+
 .insight-meta {
     display: flex;
     align-items: center;

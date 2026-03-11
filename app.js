@@ -684,6 +684,11 @@ function createInsightCard(insight) {
         `<span class="tag">${tag}</span>`
     ).join('');
     
+    // 标题链接 - 如果有sourceUrl则标题可点击
+    const titleHtml = insight.sourceUrl 
+        ? `<a href="${insight.sourceUrl}" target="_blank" rel="noopener" class="insight-title-link">${escapeHtml(insight.title)}</a>`
+        : `<span class="insight-title-text">${escapeHtml(insight.title)}</span>`;
+    
     const sourceHtml = insight.sourceUrl 
         ? `<a href="${insight.sourceUrl}" target="_blank" rel="noopener" class="meta-source">${insight.source}</a>`
         : `<span>${insight.source || '未知来源'}</span>`;
@@ -692,7 +697,7 @@ function createInsightCard(insight) {
         <div class="insight-card">
             <div class="insight-header">
                 <span class="importance-badge ${importanceClass}">${importanceText}</span>
-                <h3 class="insight-title">${escapeHtml(insight.title)}</h3>
+                <h3 class="insight-title">${titleHtml}</h3>
             </div>
             <div class="insight-meta">
                 <div class="meta-item">
